@@ -4,14 +4,15 @@
 Este repositorio contiene el plan de estudio acelerado, apuntes teóricos y código de los laboratorios propuestos por Microsoft Learn para preparar y superar la certificación AI-103 en el menor tiempo posible.
 
 ## 🎯 Objetivo
-Ceñirse estrictamente al temario oficial de Microsoft Learn para asimilar los conceptos clave, realizar las prácticas y estar listo para el examen rápidamente.
+Ceñirse estrictamente al temario oficial de Microsoft Learn para asimilar los conceptos clave, realizar las prácticas y estar listo para el examen.
 
 ## 📂 Estructura del Repositorio
 
-- `1-Desarrollo-de-aplicaciones-de-IA-generativa/`: Apuntes y código del módulo 1.
+- `1-Desarrollo-de-aplicaciones-de-IA-generativa-en-Azure/`: Apuntes y código del módulo 1.
 - `2-Desarrollo-de-agentes-de-IA-en-Azure/`: Apuntes y código del módulo 2.
 - `3-Desarrollo-de-soluciones-de-lenguaje-con-Azure-AI/`: Apuntes y código del módulo 3.
 - `4-Extraccion-de-informacion-a-partir-de-datos-visuales-en-Azure/`: Apuntes y código del módulo 4.
+- `Temario_Completo_y_Simulacro_Test_AI-103.md`: Guía integral con temario oficial y simulacro de examen con 20 preguntas test comentadas.
 
 ---
 
