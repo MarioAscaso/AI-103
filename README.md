@@ -13,6 +13,7 @@ Ceñirse estrictamente al temario oficial de Microsoft Learn para asimilar los c
 - `3-Desarrollo-de-soluciones-de-lenguaje-con-Azure-AI/`: Apuntes y código del módulo 3.
 - `4-Extraccion-de-informacion-a-partir-de-datos-visuales-en-Azure/`: Apuntes y código del módulo 4.
 - `Temario_Completo_y_Simulacro_Test_AI-103.md`: Guía integral con temario oficial y simulacro de examen con 20 preguntas test comentadas.
+- `Banco_Preguntas_Examen_AI-103.md`: **Banco de 50 preguntas tipo test de examen oficial** con solucionario técnico y justificaciones completas (disponible también en PDF).
 
 ---
 
