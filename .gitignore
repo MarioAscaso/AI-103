@@ -21,6 +21,7 @@ __pycache__/
 # Editor & OS files
 .vscode/
 .idea/
+.obsidian/
 Thumbs.db
 Desktop.ini
 .DS_Store
