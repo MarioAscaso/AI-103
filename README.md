@@ -1,46 +1,82 @@
 # 🚀 Plan de Estudio: Certificación AI-103
 **Desarrollo de aplicaciones y agentes de inteligencia artificial en Azure**
 
-Este repositorio contiene el plan de estudio acelerado, apuntes teóricos y código de los laboratorios propuestos por Microsoft Learn para preparar y superar la certificación AI-103 en el menor tiempo posible.
+Este repositorio contiene el plan de estudio acelerado, apuntes teóricos, guías maestras, código de laboratorios y simuladores de examen interactivos para preparar y superar la certificación AI-103.
 
-## 🎯 Objetivo
-Ceñirse estrictamente al temario oficial de Microsoft Learn para asimilar los conceptos clave, realizar las prácticas y estar listo para el examen.
+---
 
-## 📂 Estructura del Repositorio
+## 📂 Estructura General del Repositorio
 
-- `1-Desarrollo-de-aplicaciones-de-IA-generativa-en-Azure/`: Apuntes y código del módulo 1.
-- `2-Desarrollo-de-agentes-de-IA-en-Azure/`: Apuntes y código del módulo 2.
-- `3-Desarrollo-de-soluciones-de-lenguaje-con-Azure-AI/`: Apuntes y código del módulo 3.
-- `4-Extraccion-de-informacion-a-partir-de-datos-visuales-en-Azure/`: Apuntes y código del módulo 4.
-- `Temario_Completo_y_Simulacro_Test_AI-103.md`: Guía integral con temario oficial y simulacro de examen con 20 preguntas test comentadas.
-- `Banco_Preguntas_Examen_AI-103.md`: **Banco de 50 preguntas tipo test de examen oficial** con solucionario técnico y justificaciones completas (disponible también en PDF).
+El repositorio está organizado en carpetas temáticas para facilitar la navegación y el estudio modular:
+
+### 📚 Módulos Oficiales de Aprendizaje
+- [**1-Desarrollo-de-aplicaciones-de-IA-generativa-en-Azure/**](./1-Desarrollo-de-aplicaciones-de-IA-generativa-en-Azure/): Fundamentos de IA generativa, Azure OpenAI, Foundry SDK, RAG y chatbots.
+- [**2-Desarrollo-de-agentes-de-IA-en-Azure/**](./2-Desarrollo-de-agentes-de-IA-en-Azure/): Agentes autónomos, Semantic Kernel, Prompty, Function Calling y MCP.
+- [**3-Desarrollo-de-soluciones-de-lenguaje-con-Azure-AI/**](./3-Desarrollo-de-soluciones-de-lenguaje-con-Azure-AI/): Procesamiento de lenguaje natural (NLP), Speech, traducción y agentes conversacionales.
+- [**4-Extraccion-de-informacion-a-partir-de-datos-visuales-en-Azure/**](./4-Extraccion-de-informacion-a-partir-de-datos-visuales-en-Azure/): Visión artificial, Florence 4.0, Document Intelligence y Content Understanding.
+
+---
+
+### 📖 Guías Maestras y Resúmenes (`guias_estudio/`)
+Carpeta: [**guias_estudio/**](./guias_estudio/)
+- **Guía Didáctica y Manual de Repaso Integral AI-103**: Explicación paso a paso de arquitectura, 4 capas de seguridad, RAG híbrido y tabla maestra de decisiones rápidas ([Markdown](./guias_estudio/Guia_Didactica_Repaso_Integral_AI-103.md) | [PDF](./guias_estudio/Guia_Didactica_Repaso_Integral_AI-103.pdf)).
+- **Guía Maestra de Código Python para el Examen AI-103**: Estrategias de descarte rápido y sintaxis canónica de SDKs (`azure-ai-projects`, `semantic-kernel`, `azure.cognitiveservices.speech`, etc.) ([Markdown](./guias_estudio/Guia_Maestra_Codigo_Python_AI-103.md) | [PDF](./guias_estudio/Guia_Maestra_Codigo_Python_AI-103.pdf)).
+- **Resumen Completo del Temario Oficial Microsoft Learn**: Síntesis integral de conceptos, servicios y gobernanza ([Markdown](./guias_estudio/Resumen_Completo_Temario_Microsoft_Learn_AI-103.md) | [PDF](./guias_estudio/Resumen_Completo_Temario_Microsoft_Learn_AI-103.pdf)).
+
+---
+
+### 📝 Bancos de Preguntas y Simulacros (`tests/`)
+Carpeta: [**tests/**](./tests/)
+- **Temario Completo y Simulacro Inicial (20 Preguntas)**: ([MD](./tests/Temario_Completo_y_Simulacro_Test_AI-103.md) | [PDF](./tests/Temario_Completo_y_Simulacro_Test_AI-103.pdf)).
+- **Banco de Preguntas Oficial - Volumen 1 (50 Preguntas)**: ([MD](./tests/Banco_Preguntas_Examen_AI-103.md) | [PDF](./tests/Banco_Preguntas_Examen_AI-103.pdf)).
+- **Banco de Preguntas Oficial - Volumen 2 (50 Preguntas)**: ([MD](./tests/Banco_Preguntas_Examen_AI-103_Volumen2.md) | [PDF](./tests/Banco_Preguntas_Examen_AI-103_Volumen2.pdf)).
+- **Banco de Preguntas Oficial - Volumen 3 (50 Preguntas)**: ([MD](./tests/Banco_Preguntas_Examen_AI-103_Volumen3.md) | [PDF](./tests/Banco_Preguntas_Examen_AI-103_Volumen3.pdf)).
+- **Banco de Alta Dificultad - Nivel Real Microsoft (50 Preguntas)**: ([MD](./tests/Banco_Preguntas_Examen_AI-103_Alta_Dificultad.md) | [PDF](./tests/Banco_Preguntas_Examen_AI-103_Alta_Dificultad.pdf)).
+- **Banco de Nivel Extremo - Distractores Finos (50 Preguntas)**: ([MD](./tests/Banco_Preguntas_Examen_AI-103_Nivel_Extremo.md) | [PDF](./tests/Banco_Preguntas_Examen_AI-103_Nivel_Extremo.pdf)).
+- **Simulacro de Código con Desplegables y Multirrespuesta - Vol 1**: ([MD](./tests/Simulacro_Codigo_y_MultiRespuesta_AI-103.md) | [PDF](./tests/Simulacro_Codigo_y_MultiRespuesta_AI-103.pdf)).
+- **Simulacro de Código con Desplegables y Multirrespuesta - Vol 2**: ([MD](./tests/Simulacro_Codigo_y_MultiRespuesta_Volumen2.md) | [PDF](./tests/Simulacro_Codigo_y_MultiRespuesta_Volumen2.pdf)).
+- **Simulacro Oficial Multiformato - Vol 1 (50 Preguntas)**: ([MD](./tests/Simulacro_Examen_AI-103_Multiformato.md) | [PDF](./tests/Simulacro_Examen_AI-103_Multiformato.pdf)).
+- **Simulacro Oficial Multiformato - Vol 2 (Nivel Experto - 50 Preguntas)**: ([MD](./tests/Simulacro_Examen_AI-103_Multiformato_V2.md) | [PDF](./tests/Simulacro_Examen_AI-103_Multiformato_V2.pdf)).
+- **Simulacro Oficial Multiformato - Vol 3 (Nivel Ultra-Riguroso - 50 Preguntas)**: ([MD](./tests/Simulacro_Examen_AI-103_Multiformato_V3.md) | [PDF](./tests/Simulacro_Examen_AI-103_Multiformato_V3.pdf)).
+
+---
+
+### 💻 Simuladores de Examen Interactivos (`simuladores/`)
+Carpeta: [**simuladores/**](./simuladores/)
+Aplicaciones web interactivas (100% offline, ejecutables con doble clic en sus archivos `.bat`):
+1. **Simulador Extremo**: `Simulador_Examen_AI-103_Extremo.html` (Lanzador: `Iniciar_Simulador_Test.bat`).
+2. **Simulador Multiformato Vol 1**: `Simulador_Examen_AI-103_Multiformato.html` (Lanzador: `Iniciar_Simulador_Multiformato.bat`).
+3. **Simulador Multiformato Vol 2 (Experto)**: `Simulador_Examen_AI-103_Multiformato_V2.html` (Lanzador: `Iniciar_Simulador_Multiformato_V2.bat`).
+4. **Simulador Multiformato Vol 3 (Ultra-Riguroso)**: `Simulador_Examen_AI-103_Multiformato_V3.html` (Lanzador: `Iniciar_Simulador_Multiformato_V3.bat`).
+
+---
+
+### 📑 Documentación y Registros (`documentacion/`)
+Carpeta: [**documentacion/**](./documentacion/)
+- Planificación temporal, temario completo en presentación y reporte de puntuación (`scorereport.pdf`).
 
 ---
 
 ## 📈 Progreso del Temario
 
 ### Módulo 1: Desarrollo de aplicaciones de IA generativa
-- [ ] **Teoría**: Conceptos básicos de la IA generativa, Azure OpenAI, prompts y tokens.
-- [ ] **Teoría**: Generación de respuestas y consumo de modelos.
-- [ ] **Laboratorio**: Ejercicios de llamadas a la API de Azure OpenAI.
+- [x] **Teoría**: Conceptos básicos de la IA generativa, Azure OpenAI, prompts y tokens.
+- [x] **Laboratorio**: Ejercicios de llamadas a la API de Azure OpenAI y RAG.
 
 ### Módulo 2: Desarrollo de agentes de IA en Azure
-- [ ] **Teoría**: Introducción a los agentes, arquitecturas, y herramientas en Azure.
-- [ ] **Teoría**: Conexión de herramientas y desarrollo de agentes.
-- [ ] **Laboratorio**: Creación de un agente autónomo que consuma herramientas en Azure.
+- [x] **Teoría**: Introducción a los agentes, arquitecturas y herramientas en Azure.
+- [x] **Laboratorio**: Creación de agentes autónomos con Semantic Kernel y Foundry.
 
 ### Módulo 3: Desarrollo de soluciones de lenguaje con Azure AI
-- [ ] **Teoría**: Procesamiento de Lenguaje Natural (NLP), análisis de sentimientos y extracción de entidades.
-- [ ] **Teoría**: Traducción, reconocimiento y síntesis de voz.
-- [ ] **Laboratorio**: Implementar servicios de Azure AI Language.
+- [x] **Teoría**: Procesamiento de Lenguaje Natural (NLP), análisis de sentimientos y extracción de entidades.
+- [x] **Laboratorio**: Servicios de Azure AI Language y Speech.
 
 ### Módulo 4: Extracción de información a partir de datos visuales en Azure
-- [ ] **Teoría**: Azure AI Vision, análisis de imágenes, clasificación y detección de objetos.
-- [ ] **Teoría**: Extracción de texto con OCR e inteligencia de documentos.
-- [ ] **Laboratorio**: Implementar análisis visual y procesamiento de documentos.
+- [x] **Teoría**: Azure AI Vision, Florence 4.0, embeddings multimodales, OCR/Read API y Document Intelligence.
+- [x] **Laboratorio**: Extracción de datos y análisis multimodal.
 
 ---
 
 ## 🛠️ Entorno de Trabajo
 - Todo el código se gestiona a través de Git y se ejecuta sobre el entorno local u online dependiendo del laboratorio.
-- Las guías de teoría son generadas a medida por el asistente de IA, enfocadas en resumir directamente lo evaluable en el examen.
+- Las guías de teoría y simuladores están optimizados para consulta rápida y preparación de examen.

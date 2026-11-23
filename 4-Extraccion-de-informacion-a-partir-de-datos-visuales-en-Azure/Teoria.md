@@ -249,7 +249,104 @@ for factura in resultado.documents:
 
 ---
 
-## 5. Resumen de Puntos Clave y Trampas de Examen
+### 4.3 Arquitectura del SDK de Azure Content Understanding (`azure-ai-contentunderstanding`)
+El SDK moderno unifica la creación y consumo de analizadores:
+- **Definición de Esquemas:** Se pasa un JSON (`analyzer_definition`) que especifica campos, tipos de datos (string, array, object) y método de extracción (`generate` o `extract`).
+- **Creación Programática:**
+  ```python
+  poller = client.begin_create_analyzer(
+      analyzer_id="mianalizador",
+      resource=analyzer_definition,
+      allow_replace=True
+  )
+  resultado = poller.result()
+  ```
+- **Análisis de Contenido Binario o en Memoria:**
+  ```python
+  # Para archivos binarios locales:
+  poller = client.begin_analyze_binary(
+      analyzer_id="mianalizador",
+      binary_input=file_bytes
+  )
+  resultado = poller.result()
+  ```
+
+---
+
+## 5. Generación de Contenido Visual y Medios Sintéticos (OpenAI SDK)
+
+### 5.1 Generación de Imágenes (`client.images.generate`)
+- **Protocolo:** Consume el endpoint de Azure OpenAI `/openai/v1/`.
+- **Formato de Retorno:** Las imágenes generadas suelen devolverse codificadas en Base64 en el campo `b64_json` de la respuesta, requiriendo `base64.b64decode()`.
+- **Llamada Típica:**
+  ```python
+  img = client.images.generate(
+      model=model_deployment, # ej. dall-e-3 o gpt-image-2
+      prompt="Un robot leyendo un libro en una cafetería futurista",
+      n=1
+  )
+  ```
+
+### 5.2 Generación y Remixing de Vídeo con Sora (`client.videos`)
+- **Generación desde Texto:**
+  ```python
+  video = client.videos.create(
+      model=model_deployment, # ej. Sora-2
+      prompt="Amanecer sobre un lago de montaña con niebla ascendiendo",
+      size="1280x720",
+      seconds='4'
+  )
+  ```
+- **Generación Guiada por Imagen de Referencia:** Permite usar una imagen como fotograma clave inicial pasando `input_reference=open("referencia.png", "rb")`.
+- **Patrón de Sondeo Asíncrono de Vídeo:**
+  El vídeo tarda entre 1 y 5 minutos. Se sondea con `client.videos.retrieve(video_id)` hasta que el estado sea `completed`, `failed` o `cancelled`.
+- **Remixing de Vídeo:** Se puede re-estilizar o alterar un vídeo existente llamando a `client.videos.remix(video_id=original_id, prompt="Cambiar paleta de colores a tonos cálidos")`.
+- **IA Responsable en Generación de Vídeo:**
+  - Prohibición estricta de generar personas reales o figuras públicas.
+  - Rechazo de imágenes de entrada que contengan rostros humanos.
+  - Rechazo automático de música y personajes con copyright.
+
+---
+
+## 6. Minería de Conocimiento con Azure AI Search
+
+### 6.1 Arquitectura del Pipeline de Ingesta y Enriquecimiento
+```
+[Origen de Datos] ──> [Descifrado de Documentos] ──> [Skillset con IA] ──> [Mapeo de Campos] ──> [Índice de Búsqueda]
+ (Blob Storage)            (Cracking)                 - OCR                  (Field Mappings)    (Search Index)
+                                                      - Frases Clave
+                                                      - Entidades
+```
+
+- **Habilidades Cognitivas (*AI Skills*):**
+  - **`OcrSkill`:** Extrae texto impreso y manuscrito de imágenes y PDFs escaneados.
+  - **`EntityRecognitionSkill`:** Extrae personas, lugares y organizaciones.
+  - **`KeyPhraseExtractionSkill`:** Identifica los puntos clave y conceptos principales.
+  - **`ImageAnalysisSkill`:** Genera etiquetas descriptivas y categorías de imágenes.
+- **Atributos Clave de los Campos del Índice (Pregunta Clásica de Examen):**
+  - `Searchable`: El campo se indexa a texto completo (permite búsquedas léxicas).
+  - `Filterable`: Permite usarse en cláusulas `$filter` (ej. `metadata_storage_size lt 380000`).
+  - `Sortable`: Permite ordenar resultados (`$orderby`).
+  - `Facetable`: Permite agrupar en facetas para navegación por categorías/filtros.
+  - `Retrievable`: El contenido del campo puede devolverse en el payload del resultado de búsqueda.
+- **Semantic Ranker:** Aplica modelos de comprensión profunda de lenguaje sobre los 50 mejores resultados devueltos por el motor léxico/vectorial para reordenarlos por relevancia semántica y generar respuestas extractivas (*captions/answers*).
+- **Consulta con Python SDK (`azure-search-documents`):**
+  ```python
+  from azure.search.documents import SearchClient
+  from azure.core.credentials import AzureKeyCredential
+
+  search_client = SearchClient(search_endpoint, index_name, AzureKeyCredential(query_key))
+  resultados = search_client.search(
+      search_text="London",
+      select=["title", "locations", "persons", "keyPhrases"],
+      order_by=["title"],
+      include_total_count=True
+  )
+  ```
+
+---
+
+## 7. Resumen de Puntos Clave y Trampas de Examen
 
 | Escenario de Examen | Trampa Habitual de Microsoft | Solución Oficial Recomendada |
 | :--- | :--- | :--- |
@@ -258,3 +355,6 @@ for factura in resultado.documents:
 | **Digitalización de Facturas y Recibos** | Entrenar un modelo personalizado etiquetando formularios a mano. | Usar los modelos precompilados **`prebuilt-invoice`** o **`prebuilt-receipt`**. |
 | **Formulario Corporativo Propietario** | Asumir que se necesitan 1.000 ejemplos para entrenar un modelo personalizado. | Con **5 documentos de muestra etiquetados** se puede entrenar un **Custom Model** en Document Intelligence. |
 | **Múltiples Variantes de Formularios** | Escribir lógica condicional en la aplicación cliente para llamar a modelos distintos. | Agrupar los modelos bajo un **Modelo Compuesto (*Composed Model*)** que clasifica y enruta automáticamente. |
+| **Esquema Estructurado Multimodal (Audio, Vídeo, Docs)** | Crear servicios separados de Speech, Vision y Language y unirlos a mano. | Usar **Azure Content Understanding** con un analizador y esquema personalizado unificado. |
+| **Búsqueda Semántica de Documentos con OCR** | Intentar hacer OCR manual antes de guardar en Azure AI Search. | Usar el **Pipeline de Enriquecimiento con IA (Indexer + Skillset)** de Azure AI Search. |
+| **Filtrado vs Búsqueda en AI Search** | Marcar todos los campos como `Searchable` para poder filtrar. | Para filtrar se requiere el atributo **`Filterable`**; `Searchable` es solo para búsqueda de texto completo. |
